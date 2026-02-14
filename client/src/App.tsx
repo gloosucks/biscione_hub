@@ -64,11 +64,11 @@ function Router() {
       </Route>
 
       <Route path="/title/:type/:id">
-        {(params) => user ? <Details /> : <Landing />}
+        {(params) => user ? <Details params={params} /> : <Landing />}
       </Route>
 
       <Route path="/watch/:type/:id">
-        {(params) => user ? <Watch /> : <Landing />}
+        {(params) => user ? <Watch params={params} /> : <Landing />}
       </Route>
 
       <Route path="/mylist">

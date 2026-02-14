@@ -6,7 +6,6 @@
 export async function fetchFromAddon(baseUrl: string, resource: string, type: string, id: string, extra?: string) {
   // Construct URL
   // Protocol: baseUrl/resource/type/id/extra.json
-  // Some addons might omit .json or handle it differently, but standard is .json
 
   // Clean trailing slash from baseUrl
   const cleanBase = baseUrl.replace(/\/$/, "");
@@ -26,7 +25,15 @@ export async function fetchFromAddon(baseUrl: string, resource: string, type: st
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), 10000); // 10s timeout
 
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, { 
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+        'Accept': 'application/json',
+        'Origin': 'https://app.strem.io',
+        'Referer': 'https://app.strem.io/'
+      }
+    });
     clearTimeout(id);
 
     if (!res.ok) {
